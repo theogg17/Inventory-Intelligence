@@ -2,7 +2,10 @@
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+from fastapi.responses import PlainTextResponse
+from inventario.monitor import exportar, informe
 from typing import Annotated
 from uuid import uuid4
 
@@ -11,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from inventario.motor import Costos, evaluar
 
+RECHAZOS = {409: 0, 422: 0}
 app = FastAPI(title="Inventory Intelligence · Panadería", version="1.0")
 VERSION = os.getenv("REVISION", "local")
 Unidad = Annotated[int, Field(strict=True, ge=0, le=10_000_000)]
@@ -44,6 +48,8 @@ def conexion():
                 pronostico REAL, pedido INTEGER, falta REAL, sobra REAL,
                 ventas INTEGER, quiebre INTEGER, creado TEXT DEFAULT CURRENT_TIMESTAMP,
                 recibido TEXT, UNIQUE(serie, fecha))""")
+            db.execute("CREATE TABLE IF NOT EXISTS entradas(id TEXT PRIMARY KEY, entrada INTEGER NOT NULL)")
+            db.execute("CREATE INDEX IF NOT EXISTS por_fecha ON registro(fecha)")
             yield db
     finally:
         db.close()
@@ -69,6 +75,7 @@ def pronosticar(datos: Entrada):
                 (id,serie,fecha,version,modelo,pronostico,pedido,falta,sobra)
                 VALUES (:id,:serie,:fecha,:version,:modelo,:pronostico,:pedido,:falta,:sobra)""",
                        registro)
+            db.execute("INSERT INTO entradas VALUES (?,?)", (registro["id"], datos.historial[-1]))
         except sqlite3.IntegrityError as exc:
             raise HTTPException(409, "Ya hay un pronóstico para esa serie y fecha") from exc
     return registro
@@ -98,3 +105,31 @@ def metricas():
                 falta*MAX(ventas-pedido,0)+sobra*MAX(pedido-ventas,0) END) AS costo_medio_simulado
             FROM registro GROUP BY serie, version, modelo ORDER BY serie, version, modelo""")
         return [dict(r) for r in filas]
+
+
+@app.middleware("http")
+async def contar_rechazos(request, call_next):
+    respuesta = await call_next(request)
+    if request.method == "POST" and respuesta.status_code in RECHAZOS:
+        RECHAZOS[respuesta.status_code] += 1
+    return respuesta
+
+
+def ayer():
+    return datetime.now(ZoneInfo("America/Montevideo")).date() - timedelta(days=1)
+
+
+@app.get("/monitoreo")
+def monitoreo(corte: date | None = None):
+    fin = corte or ayer()
+    if fin < date(1900, 1, 1):
+        raise HTTPException(422, "Fecha de corte fuera de rango")
+    with conexion() as db:
+        return {"corte": fin, "series": informe(db, fin)}
+
+
+@app.get("/metrics", response_class=PlainTextResponse)
+def prometheus():
+    with conexion() as db:
+        return PlainTextResponse(exportar(informe(db, ayer()), RECHAZOS),
+                                 media_type="text/plain; version=0.0.4; charset=utf-8")

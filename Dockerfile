@@ -24,12 +24,20 @@ WORKDIR /lab
 HEALTHCHECK --interval=5s --timeout=4s --start-period=30s --retries=8 CMD ["python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health',timeout=3)"]
 CMD ["mlflow","server","--host","0.0.0.0","--port","5000","--workers","1","--backend-store-uri","sqlite:////lab/registro.db","--default-artifact-root","file:///lab/artefactos","--no-serve-artifacts"]
 
+FROM base AS deriva
+COPY requirements-drift.txt .
+RUN pip install --no-cache-dir -r requirements-drift.txt
+COPY estudios estudios
+ENV HOME=/tmp DO_NOT_TRACK=1
+USER 10001:10001
+CMD ["python","-m","estudios.m12","datos/m11.npz"]
+
 FROM base AS api
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt
 COPY inventario inventario
 COPY ejemplos ejemplos
-COPY test_inventario.py verificacion.py ./
+COPY test_monitor.py test_inventario.py verificacion.py ./
 ARG REVISION=local
 ENV BASE=/estado/inventario.sqlite3 REVISION=$REVISION
 USER 10001:10001

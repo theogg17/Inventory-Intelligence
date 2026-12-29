@@ -34,7 +34,47 @@ services:
     volumes:
       - datos:/app/datos
       - laboratorio:/lab
+  deriva:
+    profiles: ["analisis"]
+    build:
+      context: .
+      target: deriva
+    volumes:
+      - datos:/app/datos
+  prometheus:
+    profiles: ["monitoreo"]
+    image: prom/prometheus:v3.16.0
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoreo/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoreo/reglas.yml:/etc/prometheus/reglas.yml:ro
+      - prom:/prometheus
+    restart: unless-stopped
+  grafana:
+    profiles: ["monitoreo"]
+    image: grafana/grafana:13.1.13
+    entrypoint: ["/bin/sh", "-ec", "export GF_SECURITY_ADMIN_PASSWORD=$$(cat /proc/sys/kernel/random/uuid) && exec /run.sh"]
+    depends_on: [prometheus]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/inventario/panel.json
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./monitoreo/fuente.yaml:/etc/grafana/provisioning/datasources/fuente.yaml:ro
+      - ./monitoreo/paneles.yaml:/etc/grafana/provisioning/dashboards/paneles.yaml:ro
+      - ./monitoreo/panel.json:/etc/grafana/inventario/panel.json:ro
+      - grafana:/var/lib/grafana
+    restart: unless-stopped
 volumes:
+  prom:
+  grafana:
   laboratorio:
   estado:
   datos:

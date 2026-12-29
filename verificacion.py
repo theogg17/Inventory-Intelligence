@@ -46,3 +46,9 @@ if __name__ == "__main__":
     fila = next(m for m in grupo if m["evaluables"])
     assert fila["costo_medio_simulado"] == 30 and fila["mae"] == 2.5
     print("Verificación HTTP correcta", grupo)
+    panel = llamar("/monitoreo?corte=2026-11-10")
+    g = next(x for x in panel["series"] if x["serie"] == serie)
+    assert g["estado"] == "insuficiente" and g["reciente"]["evaluables"] == 1
+    with urlopen("http://127.0.0.1:8000/metrics", timeout=5) as respuesta:
+        texto = respuesta.read().decode()
+        assert 'inventario_rechazos_total{estado="409"}' in texto and serie not in texto

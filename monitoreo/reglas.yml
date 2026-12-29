@@ -1,0 +1,26 @@
+groups:
+  - name: inventario
+    rules:
+      - alert: InventarioNoDisponible
+        expr: up{job="inventario"} == 0 or absent(up{job="inventario"})
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "No se puede consultar el monitoreo de la API"
+      - alert: SinSeriesRecientes
+        expr: inventario_series == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "No hay pronósticos en los últimos 42 días cerrados"
+      - alert: RevisarInventario
+        expr: inventario_alertas > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Revisar {{ $labels.tipo }} en {{ $value }} series en /monitoreo"
+      - alert: EntradasRechazadas
+        expr: increase(inventario_rechazos_total[10m]) >= 3
+        labels: {severity: warning}
+        annotations:
+          summary: "Rechazos HTTP {{ $labels.estado }} repetidos en diez minutos"

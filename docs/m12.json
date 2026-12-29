@@ -1,0 +1,43 @@
+{
+  "version": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "series": 50000,
+  "series_pareadas": 44227,
+  "pares": 129534,
+  "umbral": 0.1,
+  "inicial": "2024-05-22",
+  "final": "2024-06-26",
+  "red": {
+    "venta_observada": {
+      "distancia": 0.09079320370728543,
+      "revisar": false,
+      "media_inicial": 1.0039703142857144,
+      "media_final": 1.1336052085714288
+    },
+    "pronostico": {
+      "distancia": 0.08813003061008579,
+      "revisar": false,
+      "media_inicial": 1.018434401338403,
+      "media_final": 1.1409272549467349
+    },
+    "dias_con_quiebre": {
+      "distancia": 0.09671180572635063,
+      "revisar": false,
+      "media_inicial": 2.78184,
+      "media_final": 2.86876
+    }
+  },
+  "completos": {
+    "error_absoluto": {
+      "distancia": 0.10173503674701441,
+      "revisar": true,
+      "media_inicial": 0.3102054738380139,
+      "media_final": 0.3436522224961329
+    },
+    "sesgo": {
+      "distancia": 0.11182439272446629,
+      "revisar": true,
+      "media_inicial": 0.01309879526977245,
+      "media_final": -0.029931902736320206
+    }
+  }
+}
