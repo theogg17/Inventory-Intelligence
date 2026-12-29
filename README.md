@@ -6,7 +6,14 @@ Al cierre del domingo, la encargada tiene que decidir cuántos panes flauta prep
 
 Este proyecto compara esas tres reglas con las mismas fechas y los mismos costos. Primero estima la demanda. Después calcula cuánto producir según el costo de equivocarse en cada dirección. Finalmente, elige una regla y comprueba cómo le habría ido en días que quedaron fuera de la selección.
 
-> **Estado · Primera versión ejecutable.** Los 98 días y los costos en pesos uruguayos son simulados. El ejemplo permite estudiar el método. Todavía falta validarlo con datos de una sucursal real.
+> **Caso de panadería.** Los 98 días y los costos en pesos uruguayos son simulados. El ejemplo permite estudiar el método. Todavía falta validarlo con datos de una sucursal real.
+
+## Dos formas de explorar el proyecto
+
+- [Probar la API con Docker](docs/operacion.md). Registrar un pronóstico, informar cuánto se vendió y consultar errores y costos simulados. El servicio usa las tres reglas de panadería.
+- [Comparar 18 alternativas con datos reales](docs/m8.md). En una muestra de 1.000 series, LightGBM con reconstrucción redujo el error absoluto medio un 0,82 % frente a LightGBM sin corrección. También sobreestimó más. Mantenemos el candidato en evaluación.
+
+[Pruebas automáticas en GitHub Actions](https://github.com/theogg17/Inventory-Intelligence/actions) · [Resultados reproducibles](docs/m8.json)
 
 ## ¿Qué pasa cuando se agota el producto?
 
@@ -81,4 +88,4 @@ flowchart TD
 - [Motor de comparación](inventario/motor.py) y [pruebas automatizadas](test_inventario.py)
 - [Generador de datos de ejemplo](ejemplos/generar.py)
 
-El [estudio de demanda oculta](docs/demanda.md) ya se puede ejecutar por separado. La próxima etapa evaluará si reconstruir las ventas perdidas mejora el pronóstico del día siguiente.
+El [estudio de demanda oculta](docs/demanda.md) ya se puede ejecutar por separado. El [estudio M8](docs/m8.md) mide el efecto de corregir el historial sobre el pronóstico de mañana.

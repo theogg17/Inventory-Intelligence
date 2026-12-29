@@ -49,7 +49,7 @@ El CSV de detalle identifica la etapa y marca el modelo elegido retrospectivamen
 
 ## Avance de los experimentos
 
-Los puntos 1 y 2 tienen una [primera implementación y resultados](demanda.md) independiente del motor de panadería. Los puntos 3 y 4 siguen pendientes.
+Los puntos 1 y 2 tienen una [primera implementación y resultados](demanda.md) independiente del motor de panadería. El [experimento M8](m8.md) inicia el punto 3. Quedan pendientes la ampliación de predictores y el punto 4.
 
 1. **Demanda censurada.** Usar [FreshRetailNet-50K de Dingdong-Inc](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) y su [artículo](https://arxiv.org/abs/2505.16319). El conjunto tiene ventas normalizadas y estados horarios de stock. Requiere un adaptador para cantidades continuas y ventanas compatibles con su historial de 90 días más 7 de evaluación. Mantener costos relativos separados de los pesos uruguayos de la demo.
 2. **Validar la recuperación.** Ocultar ventas a partir de distintas horas en días con disponibilidad completa. Comparar ventas truncadas, perfiles horarios e imputación predictiva contra el total conocido. Informar sesgo y error por hora de corte. Los quiebres reales pueden concentrarse en días de demanda alta, algo que el ejercicio artificial podría no reproducir.
