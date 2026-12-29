@@ -8,6 +8,12 @@ Este proyecto compara esas tres reglas con las mismas fechas y los mismos costos
 
 > **Estado · Primera versión ejecutable.** Los 98 días y los costos en pesos uruguayos son simulados. El ejemplo permite estudiar el método. Todavía falta validarlo con datos de una sucursal real.
 
+## ¿Qué pasa cuando se agota el producto?
+
+En un segundo experimento usamos **4.850.000 registros reales de FreshRetailNet-50K**. Ocultamos parte de las ventas en días con stock para comprobar si podíamos reconstruirlas. A las 16, la mediana histórica obtuvo el menor error absoluto en validación. Cuando dimos cuatro veces más peso a quedarse corto, la elección cambió a la media.
+
+[Ver el experimento, las tablas y cómo reproducirlo](docs/demanda.md). Las ventas están normalizadas y los cortes son simulados. Los pesos uruguayos de la panadería corresponden exclusivamente al ejemplo siguiente.
+
 ## Una decisión en la panadería
 
 Supongamos que cada pan que falta representa $40 de margen perdido y cada sobrante cuesta $10 netos de lo que se pueda recuperar. Si llegan pedidos por 100 panes, producir 95 cuesta $200 en ventas perdidas medidas por su margen. Producir 108 cuesta $80 en excedentes. Aunque 95 está más cerca de 100, en este caso conviene producir 108.
@@ -75,4 +81,4 @@ flowchart TD
 - [Motor de comparación](inventario/motor.py) y [pruebas automatizadas](test_inventario.py)
 - [Generador de datos de ejemplo](ejemplos/generar.py)
 
-La próxima etapa estudiará la demanda que queda oculta cuando se agota un producto. Después se incorporarán modelos de aprendizaje automático y se evaluará si conviene elegir una regla por categoría o una sola para toda la cadena.
+El [estudio de demanda oculta](docs/demanda.md) ya se puede ejecutar por separado. La próxima etapa evaluará si reconstruir las ventas perdidas mejora el pronóstico del día siguiente.

@@ -1,0 +1,179 @@
+{
+  "version": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "series": 50000,
+  "train": {
+    "filas": 4500000,
+    "con_quiebre": 1992006,
+    "porcentaje_horas_sin_stock": 19.8771
+  },
+  "eval": {
+    "filas": 350000,
+    "con_quiebre": 143438,
+    "porcentaje_horas_sin_stock": 18.1077
+  },
+  "12": {
+    "validacion": {
+      "Sin ajuste": {
+        "n": 395394,
+        "mae": 0.60280532,
+        "sesgo": -0.60280532,
+        "error_relativo_agregado_pct": 100.0
+      },
+      "Media": {
+        "n": 395394,
+        "mae": 0.27870186,
+        "sesgo": -0.04846105,
+        "error_relativo_agregado_pct": 46.2341
+      },
+      "Mediana": {
+        "n": 395394,
+        "mae": 0.27850838,
+        "sesgo": -0.10024746,
+        "error_relativo_agregado_pct": 46.202
+      },
+      "Perfil proporcional": {
+        "n": 395394,
+        "mae": 0.3671587,
+        "sesgo": 0.00862278,
+        "error_relativo_agregado_pct": 60.9083
+      }
+    },
+    "elegido": "Mediana",
+    "prueba": {
+      "Sin ajuste": {
+        "n": 206562,
+        "mae": 0.65797547,
+        "sesgo": -0.65797547,
+        "error_relativo_agregado_pct": 100.0
+      },
+      "Media": {
+        "n": 206562,
+        "mae": 0.29306825,
+        "sesgo": -0.06783589,
+        "error_relativo_agregado_pct": 44.5409
+      },
+      "Mediana": {
+        "n": 206562,
+        "mae": 0.29370049,
+        "sesgo": -0.11892621,
+        "error_relativo_agregado_pct": 44.637
+      },
+      "Perfil proporcional": {
+        "n": 206562,
+        "mae": 0.38281518,
+        "sesgo": 0.03903771,
+        "error_relativo_agregado_pct": 58.1808
+      }
+    }
+  },
+  "16": {
+    "validacion": {
+      "Sin ajuste": {
+        "n": 395394,
+        "mae": 0.34044676,
+        "sesgo": -0.34044676,
+        "error_relativo_agregado_pct": 100.0
+      },
+      "Media": {
+        "n": 395394,
+        "mae": 0.18788622,
+        "sesgo": -0.02703699,
+        "error_relativo_agregado_pct": 55.1881
+      },
+      "Mediana": {
+        "n": 395394,
+        "mae": 0.18635061,
+        "sesgo": -0.07004258,
+        "error_relativo_agregado_pct": 54.7371
+      },
+      "Perfil proporcional": {
+        "n": 395394,
+        "mae": 0.2116841,
+        "sesgo": 0.00319734,
+        "error_relativo_agregado_pct": 62.1783
+      }
+    },
+    "elegido": "Mediana",
+    "prueba": {
+      "Sin ajuste": {
+        "n": 206562,
+        "mae": 0.37402586,
+        "sesgo": -0.37402586,
+        "error_relativo_agregado_pct": 100.0
+      },
+      "Media": {
+        "n": 206562,
+        "mae": 0.19789451,
+        "sesgo": -0.03890056,
+        "error_relativo_agregado_pct": 52.9093
+      },
+      "Mediana": {
+        "n": 206562,
+        "mae": 0.19715877,
+        "sesgo": -0.08166902,
+        "error_relativo_agregado_pct": 52.7126
+      },
+      "Perfil proporcional": {
+        "n": 206562,
+        "mae": 0.22339857,
+        "sesgo": 0.00985401,
+        "error_relativo_agregado_pct": 59.7281
+      }
+    }
+  },
+  "19": {
+    "validacion": {
+      "Sin ajuste": {
+        "n": 395394,
+        "mae": 0.11374657,
+        "sesgo": -0.11374657,
+        "error_relativo_agregado_pct": 100.0
+      },
+      "Media": {
+        "n": 395394,
+        "mae": 0.09474381,
+        "sesgo": -0.00967438,
+        "error_relativo_agregado_pct": 83.2938
+      },
+      "Mediana": {
+        "n": 395394,
+        "mae": 0.08620263,
+        "sesgo": -0.05150402,
+        "error_relativo_agregado_pct": 75.7848
+      },
+      "Perfil proporcional": {
+        "n": 395394,
+        "mae": 0.09762763,
+        "sesgo": 0.00079702,
+        "error_relativo_agregado_pct": 85.8291
+      }
+    },
+    "elegido": "Mediana",
+    "prueba": {
+      "Sin ajuste": {
+        "n": 206562,
+        "mae": 0.12332299,
+        "sesgo": -0.12332299,
+        "error_relativo_agregado_pct": 100.0
+      },
+      "Media": {
+        "n": 206562,
+        "mae": 0.09787253,
+        "sesgo": -0.01009409,
+        "error_relativo_agregado_pct": 79.3628
+      },
+      "Mediana": {
+        "n": 206562,
+        "mae": 0.08964235,
+        "sesgo": -0.05180955,
+        "error_relativo_agregado_pct": 72.6891
+      },
+      "Perfil proporcional": {
+        "n": 206562,
+        "mae": 0.10080446,
+        "sesgo": 0.00349331,
+        "error_relativo_agregado_pct": 81.7402
+      }
+    }
+  }
+}
