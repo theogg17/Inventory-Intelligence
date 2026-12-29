@@ -12,6 +12,10 @@ Este proyecto compara esas tres reglas con las mismas fechas y los mismos costos
 
 En [M9](docs/m9.md) ampliamos el análisis a 50.000 series. Reconstruir la demanda redujo el error en dos de seis semanas. En el conjunto del período el error subió un 0,33 %. Si subestimar se penaliza cuatro veces más que sobreestimar, la pérdida simulada baja un 12,25 %. La decisión depende de cuánto cuesta cada error y queda pendiente un piloto local.
 
+### ¿Y si ajustamos el pedido en vez de cambiar el pronóstico?
+
+En [M11](docs/m11.md) ajustamos el pedido según cuánto cuesta quedarse corto. Con costos de 4 a 1, ajustar sobre las ventas originales redujo la pérdida simulada un **11,06 %** frente a reconstruir sin ajuste en los días completos. Esa estrategia también gana al considerar los límites posibles en días con faltantes. Combinar ambas técnicas mejoró otro 4,50 % en días completos, aunque la ventaja podría revertirse en el panel total. Proponemos probar ambas en paralelo.
+
 ## Tres formas de explorar el proyecto
 
 - [Reproducir la comparación y registrar modelos en MLflow](docs/m10.md). Revisar métricas, recuperar versiones y auditar la decisión.

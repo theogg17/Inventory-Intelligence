@@ -12,3 +12,5 @@
 !docs/
 docs/*
 !docs/m8.json
+!docs/m9.json
+!docs/m11.json

@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY requirements-fresh.txt requirements-m8.txt ./
 RUN pip install --no-cache-dir -r requirements-m8.txt && mkdir /app/datos && chown 10001:10001 /app/datos
 COPY estudios estudios
-COPY docs/m8.json docs/m8.json
+COPY docs/m8.json docs/m9.json docs/m11.json docs/
 ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 USER 10001:10001
 CMD ["python","-m","estudios.m8"]

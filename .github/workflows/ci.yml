@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build estudio
-      - run: docker compose run --rm -T estudio python -m unittest -v estudios.pruebas_fresh estudios.pruebas_m8 estudios.pruebas_m9
+      - run: docker compose run --rm -T estudio python -m unittest -v estudios.pruebas_fresh estudios.pruebas_m8 estudios.pruebas_m9 estudios.pruebas_m11
       - run: docker compose build laboratorio
       - run: docker compose run --rm -T laboratorio python -m estudios.prueba_registro
       - run: docker compose up -d --wait --wait-timeout 100 laboratorio
