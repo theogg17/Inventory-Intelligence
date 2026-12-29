@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+      args:
+        REVISION: ${REVISION:-local}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - estado:/estado
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  estudio:
+    profiles: ["investigacion"]
+    build:
+      context: .
+      target: estudio
+    volumes:
+      - datos:/app/datos
+volumes:
+  estado:
+  datos:

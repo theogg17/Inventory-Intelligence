@@ -1,0 +1,31 @@
+name: Inventario
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contenedor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build --wait api
+      - run: docker compose exec -T api python -m unittest -v test_inventario
+      - run: docker compose exec -T api python verificacion.py
+      - name: Verificar persistencia tras recrear la API
+        run: |
+          docker compose up -d --force-recreate --wait api
+          curl -fsS http://127.0.0.1:8000/metricas | python -c 'import sys,json; assert sum(x["total"] for x in json.load(sys.stdin)) == 2'
+      - if: failure()
+        run: docker compose logs api
+      - if: always()
+        run: docker compose down
+  modelos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build estudio
+      - run: docker compose run --rm -T estudio python -m unittest -v estudios.pruebas_fresh estudios.pruebas_m8

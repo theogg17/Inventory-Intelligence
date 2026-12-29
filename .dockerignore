@@ -1,0 +1,14 @@
+**
+!requirements-*.txt
+!inventario/
+!inventario/*.py
+!estudios/
+!estudios/*.py
+!ejemplos/
+!ejemplos/panaderia.csv
+!verificacion.py
+!test_inventario.py
+**/__pycache__/
+!docs/
+docs/*
+!docs/m8.json

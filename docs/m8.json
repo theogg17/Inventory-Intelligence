@@ -1,0 +1,260 @@
+{
+  "datos": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "semilla": 17,
+  "series": 1000,
+  "elegido": "LightGBM / Reconstrucción",
+  "resultados": {
+    "Semanal / Original": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.44384983,
+        "sesgo": -0.07480905,
+        "wape": 0.40314078
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.46938334,
+        "sesgo": 0.00579124,
+        "wape": 0.3962785
+      }
+    },
+    "Ridge / Original": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33939427,
+        "sesgo": -0.0284952,
+        "wape": 0.30826569
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36513662,
+        "sesgo": 0.00793952,
+        "wape": 0.30826784
+      }
+    },
+    "Random Forest / Original": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33849847,
+        "sesgo": -0.04081365,
+        "wape": 0.30745205
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36576067,
+        "sesgo": -0.00965959,
+        "wape": 0.3087947
+      }
+    },
+    "LightGBM / Original": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33842689,
+        "sesgo": -0.03841544,
+        "wape": 0.30738703
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36506196,
+        "sesgo": -0.00882806,
+        "wape": 0.30820481
+      }
+    },
+    "CatBoost / Original": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.34077233,
+        "sesgo": -0.03657031,
+        "wape": 0.30951735
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36642133,
+        "sesgo": -0.00435801,
+        "wape": 0.30935246
+      }
+    },
+    "Cuantílica P50 / Original": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.34665877,
+        "sesgo": -0.08294681,
+        "wape": 0.3148639
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.37543727,
+        "sesgo": -0.05286035,
+        "wape": 0.31696421
+      }
+    },
+    "Semanal / Exclusión": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.39390879,
+        "sesgo": -0.06664238,
+        "wape": 0.35778024
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.41827561,
+        "sesgo": 0.01120868,
+        "wape": 0.35313062
+      }
+    },
+    "Ridge / Exclusión": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33607924,
+        "sesgo": -0.06463278,
+        "wape": 0.3052547
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36381478,
+        "sesgo": -0.00346409,
+        "wape": 0.30715188
+      }
+    },
+    "Random Forest / Exclusión": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33537463,
+        "sesgo": -0.06703967,
+        "wape": 0.30461472
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.37210432,
+        "sesgo": -0.0076889,
+        "wape": 0.31415035
+      }
+    },
+    "LightGBM / Exclusión": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33584838,
+        "sesgo": -0.06393991,
+        "wape": 0.30504502
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.37262201,
+        "sesgo": -0.00955853,
+        "wape": 0.31458741
+      }
+    },
+    "CatBoost / Exclusión": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.34299718,
+        "sesgo": -0.06723383,
+        "wape": 0.31153814
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.3778092,
+        "sesgo": -0.00734683,
+        "wape": 0.31896671
+      }
+    },
+    "Cuantílica P50 / Exclusión": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.37538427,
+        "sesgo": -0.16134944,
+        "wape": 0.34095475
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.39235845,
+        "sesgo": -0.05834461,
+        "wape": 0.33124997
+      }
+    },
+    "Semanal / Reconstrucción": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.41504828,
+        "sesgo": 0.00411719,
+        "wape": 0.37698085
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.43883117,
+        "sesgo": 0.07019814,
+        "wape": 0.37048472
+      }
+    },
+    "Ridge / Reconstrucción": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33467632,
+        "sesgo": 0.03873936,
+        "wape": 0.30398045
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36597943,
+        "sesgo": 0.07147558,
+        "wape": 0.30897939
+      }
+    },
+    "Random Forest / Reconstrucción": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33553052,
+        "sesgo": 0.03309307,
+        "wape": 0.30475631
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36427366,
+        "sesgo": 0.06341823,
+        "wape": 0.30753929
+      }
+    },
+    "LightGBM / Reconstrucción": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.3327125,
+        "sesgo": 0.03100313,
+        "wape": 0.30219676
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36206708,
+        "sesgo": 0.0606975,
+        "wape": 0.30567637
+      }
+    },
+    "CatBoost / Reconstrucción": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33689695,
+        "sesgo": 0.02988236,
+        "wape": 0.30599741
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36819845,
+        "sesgo": 0.06227562,
+        "wape": 0.31085281
+      }
+    },
+    "Cuantílica P50 / Reconstrucción": {
+      "validacion": {
+        "n": 7798,
+        "mae": 0.33708344,
+        "sesgo": -0.0248466,
+        "wape": 0.3061668
+      },
+      "prueba": {
+        "n": 4153,
+        "mae": 0.36835347,
+        "sesgo": 0.00271961,
+        "wape": 0.31098368
+      }
+    }
+  }
+}

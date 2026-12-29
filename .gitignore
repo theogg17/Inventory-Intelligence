@@ -3,3 +3,7 @@ __pycache__/
 *.csv
 !ejemplos/panaderia.csv
 datos/
+
+*.sqlite3*
+.env
+corrida*.json
