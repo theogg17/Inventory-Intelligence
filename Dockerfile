@@ -17,10 +17,11 @@ FROM estudio AS laboratorio
 USER root
 COPY requirements-lab.txt .
 RUN pip install --no-cache-dir -r requirements-lab.txt && mkdir /lab && chown 10001:10001 /lab
-ENV HOME=/tmp LABORATORIO=/lab MLFLOW_DISABLE_AGENT_HINT=1 MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR=false
+ENV USER=laboratorio HOME=/tmp LABORATORIO=/lab MLFLOW_DISABLE_AGENT_HINT=1 MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR=false
 ENV PYTHONPATH=/app
 USER 10001:10001
 WORKDIR /lab
+HEALTHCHECK --interval=5s --timeout=4s --start-period=30s --retries=8 CMD ["python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health',timeout=3)"]
 CMD ["mlflow","server","--host","0.0.0.0","--port","5000","--workers","1","--backend-store-uri","sqlite:////lab/registro.db","--default-artifact-root","file:///lab/artefactos","--no-serve-artifacts"]
 
 FROM base AS api

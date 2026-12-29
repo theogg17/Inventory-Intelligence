@@ -31,8 +31,8 @@ jobs:
       - run: docker compose run --rm -T estudio python -m unittest -v estudios.pruebas_fresh estudios.pruebas_m8 estudios.pruebas_m9
       - run: docker compose build laboratorio
       - run: docker compose run --rm -T laboratorio python -m estudios.prueba_registro
-      - run: docker compose up -d laboratorio
-      - run: curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:5000/health
+      - run: docker compose up -d --wait --wait-timeout 100 laboratorio
+      - run: curl -fsS http://127.0.0.1:5000/health
       - if: failure()
         run: docker compose logs laboratorio
       - if: always()
