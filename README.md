@@ -16,7 +16,11 @@ En [M9](docs/m9.md) ampliamos el análisis a 50.000 series. Reconstruir la deman
 
 En [M11](docs/m11.md) ajustamos el pedido según cuánto cuesta quedarse corto. Con costos de 4 a 1, ajustar sobre las ventas originales redujo la pérdida simulada un **11,06 %** frente a reconstruir sin ajuste en los días completos. Esa estrategia también gana al considerar los límites posibles en días con faltantes. Combinar ambas técnicas mejoró otro 4,50 % en días completos, aunque la ventaja podría revertirse en el panel total. Proponemos probar ambas en paralelo.
 
-## Tres formas de explorar el proyecto
+## Monitoreo diario
+
+[Probar el tablero de Grafana con cinco series simuladas](docs/m12.md). Prometheus revisa la API, los resultados pendientes, los costos y el deterioro de los pronósticos. En el análisis histórico independiente de M11 con Evidently, el error absoluto medio creció un 10,8 % entre dos semanas comparables. El informe explica qué investigar antes de reentrenar.
+
+## Otras formas de explorar el proyecto
 
 - [Reproducir la comparación y registrar modelos en MLflow](docs/m10.md). Revisar métricas, recuperar versiones y auditar la decisión.
 

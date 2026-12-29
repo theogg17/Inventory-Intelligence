@@ -36,6 +36,11 @@ class Monitor(unittest.TestCase):
             f.update(falta=10)
         self.assertEqual(self.evaluar()["alertas"], ["costos"])
 
+    def test_mismo_cuantil_mayores_costos(self):
+        for f in self.filas[-14:]:
+            f.update(falta=80, sobra=20)
+        self.assertEqual(self.evaluar()["alertas"], ["costos"])
+
     def test_quiebres_y_pendientes(self):
         for f in self.filas[-6:]:
             f.update(quiebre=1, ventas=2)

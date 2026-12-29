@@ -29,7 +29,9 @@ def resumen(filas):
     completos = [f for f in filas if f["quiebre"] == 0 and f["ventas"] is not None]
     errores = [f["pronostico"]-f["ventas"] for f in completos]
     recibidos = sum(f["ventas"] is not None for f in filas)
-    return dict(dias=len(filas), pendientes=len(filas)-recibidos,
+    return dict(costo_falta=median(f["falta"] for f in filas) if filas else None,
+                costo_sobra=median(f["sobra"] for f in filas) if filas else None,
+                dias=len(filas), pendientes=len(filas)-recibidos,
                 tasa_quiebre=(recibidos-len(errores))/recibidos if recibidos else None,
                 evaluables=len(errores), mae=mean(map(abs, errores)) if errores else None,
                 sesgo=mean(errores) if errores else None,
@@ -53,7 +55,8 @@ def revisar(filas, corte):
     if len({f["version"] for f in filas}) > 1:
         alertas.append("version")
     if b["dias"] >= 20 and a["dias"] >= 10:
-        if abs(a["cuantil"]-b["cuantil"]) >= 0.10-1e-12:
+        cambia_nivel = any(abs(a[c]-b[c]) >= 0.25*b[c] for c in ("costo_falta", "costo_sobra"))
+        if cambia_nivel or abs(a["cuantil"]-b["cuantil"]) >= 0.10-1e-12:
             alertas.append("costos")
     else:
         faltan.append("costos")

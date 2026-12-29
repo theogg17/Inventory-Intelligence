@@ -44,12 +44,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker compose --profile monitoreo config --quiet
       - run: docker compose run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yml
-      - run: docker compose up --build -d grafana
+      - run: docker compose build api
+      - run: docker compose run --rm -T api python -m inventario.demo
+      - run: docker compose up -d grafana
       - name: Comprobar panel, fuente y métrica de la API
         run: |
           curl --retry 20 --retry-delay 3 --retry-all-errors -fsS http://127.0.0.1:3000/api/dashboards/uid/inventario-m12 | python -c 'import sys,json; assert len(json.load(sys.stdin)["dashboard"]["panels"]) == 8'
           for i in $(seq 1 20); do
-            if curl -fsSG http://127.0.0.1:3000/api/datasources/proxy/uid/inventario-prom/api/v1/query --data-urlencode 'query=inventario_series' | python -c 'import sys,json; assert json.load(sys.stdin)["data"]["result"]'; then exit 0; fi
+            if curl -fsSG http://127.0.0.1:3000/api/datasources/proxy/uid/inventario-prom/api/v1/query --data-urlencode 'query=inventario_series' | python -c 'import sys,json; assert float(json.load(sys.stdin)["data"]["result"][0]["value"][1]) == 5'; then exit 0; fi
             sleep 3
           done
           exit 1
