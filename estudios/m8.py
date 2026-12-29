@@ -2,12 +2,17 @@
 import json
 
 import numpy as np
-from catboost import CatBoostRegressor
+
 from lightgbm import LGBMRegressor
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
 
 from estudios.fresh import VERSION, bloques, obtener
+
+def catboost_regressor(**opciones):
+    from catboost import CatBoostRegressor
+    return CatBoostRegressor(**opciones)
+
 
 TRATOS = ("Original", "Exclusión", "Reconstrucción")
 MODELOS = {
@@ -18,7 +23,7 @@ MODELOS = {
     "LightGBM": lambda: LGBMRegressor(
         n_estimators=80, random_state=17, verbosity=-1, n_jobs=2, deterministic=True,
         force_col_wise=True),
-    "CatBoost": lambda: CatBoostRegressor(
+    "CatBoost": lambda: catboost_regressor(
         iterations=80, depth=6, random_seed=17, thread_count=2, verbose=False,
         allow_writing_files=False),
     "Cuantílica P50": lambda: HistGradientBoostingRegressor(
@@ -26,7 +31,7 @@ MODELOS = {
 }
 
 
-def muestra():
+def muestra(por_bloque=10):
     rng = np.random.default_rng(17)
     ventas, completos = [], []
     a = bloques(obtener("train", True), "2024-03-28", 90)
@@ -34,7 +39,7 @@ def muestra():
     for (ids, x, s), (otros, y, t) in zip(a, b, strict=True):
         if ids != otros:
             raise ValueError("Panel desalineado")
-        i = rng.choice(len(ids), 10, replace=False)
+        i = rng.choice(len(ids), por_bloque, replace=False)
         ventas.append(np.concatenate([x[i], y[i]], axis=1).sum(axis=2))
         completos.append(np.concatenate([s[i], t[i]], axis=1) == 0)
     return np.vstack(ventas), np.vstack(completos)

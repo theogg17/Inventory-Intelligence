@@ -22,6 +22,19 @@ services:
       target: estudio
     volumes:
       - datos:/app/datos
+  laboratorio:
+    profiles: ["investigacion"]
+    build:
+      context: .
+      target: laboratorio
+    environment:
+      REVISION: ${REVISION:-local}
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - datos:/app/datos
+      - laboratorio:/lab
 volumes:
+  laboratorio:
   estado:
   datos:

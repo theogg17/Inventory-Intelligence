@@ -13,6 +13,16 @@ ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
 USER 10001:10001
 CMD ["python","-m","estudios.m8"]
 
+FROM estudio AS laboratorio
+USER root
+COPY requirements-lab.txt .
+RUN pip install --no-cache-dir -r requirements-lab.txt && mkdir /lab && chown 10001:10001 /lab
+ENV HOME=/tmp LABORATORIO=/lab MLFLOW_DISABLE_AGENT_HINT=1 MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR=false
+ENV PYTHONPATH=/app
+USER 10001:10001
+WORKDIR /lab
+CMD ["mlflow","server","--host","0.0.0.0","--port","5000","--workers","1","--backend-store-uri","sqlite:////lab/registro.db","--default-artifact-root","file:///lab/artefactos","--no-serve-artifacts"]
+
 FROM base AS api
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt

@@ -8,7 +8,13 @@ Este proyecto compara esas tres reglas con las mismas fechas y los mismos costos
 
 > **Caso de panadería.** Los 98 días y los costos en pesos uruguayos son simulados. El ejemplo permite estudiar el método. Todavía falta validarlo con datos de una sucursal real.
 
-## Dos formas de explorar el proyecto
+## ¿Cambiaríamos de modelo?
+
+En [M9](docs/m9.md) ampliamos el análisis a 50.000 series. Reconstruir la demanda redujo el error en dos de seis semanas. En el conjunto del período el error subió un 0,33 %. Si subestimar se penaliza cuatro veces más que sobreestimar, la pérdida simulada baja un 12,25 %. La decisión depende de cuánto cuesta cada error y queda pendiente un piloto local.
+
+## Tres formas de explorar el proyecto
+
+- [Reproducir la comparación y registrar modelos en MLflow](docs/m10.md). Revisar métricas, recuperar versiones y auditar la decisión.
 
 - [Probar la API con Docker](docs/operacion.md). Registrar un pronóstico, informar cuánto se vendió y consultar errores y costos simulados. El servicio usa las tres reglas de panadería.
 - [Comparar 18 alternativas con datos reales](docs/m8.md). En una muestra de 1.000 series, LightGBM con reconstrucción redujo el error absoluto medio un 0,82 % frente a LightGBM sin corrección. También sobreestimó más. Mantenemos el candidato en evaluación.
